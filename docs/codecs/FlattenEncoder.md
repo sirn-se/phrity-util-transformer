@@ -28,3 +28,17 @@ $result => [
 ];
 */
 ```
+
+## Using embedded transformer
+
+By default it will use BasicTypeConverter to convert objects.
+Optionally a transformer can be provided which will be used to transform content.
+
+```php
+$encoder = new FlattenEncoder('.', new FirstMatchResolver([
+    new EnumConverter(),
+    new ThrowableConverter(),
+    new JsonSerializableConverter(),
+    new BasicTypeConverter(),
+]));
+```

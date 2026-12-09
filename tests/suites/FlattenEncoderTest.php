@@ -6,7 +6,12 @@ namespace Phrity\Util\Transformer\Test;
 
 use PHPUnit\Framework\TestCase;
 use Phrity\Util\Transformer\{
+    BasicTypeConverter,
+    EnumConverter,
+    FirstMatchResolver,
     FlattenEncoder,
+    JsonSerializableConverter,
+    ThrowableConverter,
     TransformerException,
     Type,
 };
@@ -58,6 +63,33 @@ class FlattenEncoderTest extends TestCase
             'a2' => 2,
         ];
         $transformer = new FlattenEncoder('.');
+
+        $this->assertTrue($transformer->canTransform($unflattened));
+        $this->assertSame($expected, $transformer->transform($unflattened));
+        $this->assertTrue($transformer->canTransform($unflattened, Type::ARRAY));
+        $this->assertSame($expected, $transformer->transform($unflattened, Type::ARRAY));
+    }
+
+    public function testInlineTransformer(): void
+    {
+        $unflattened = [
+            'enum' => TestBasicEnum::Yes,
+            'json' => new TestJsonSerializableObject(['a' => 1]),
+            'exception' => new TransformerException('test error'),
+        ];
+        $expected = [
+            'enum/name' => 'Yes',
+            'json/a' => 1,
+            'exception/type' => 'Phrity\Util\Transformer\TransformerException',
+            'exception/message' => 'test error',
+            'exception/code' => 0,
+        ];
+        $transformer = new FlattenEncoder('/', new FirstMatchResolver([
+            new EnumConverter(),
+            new ThrowableConverter(),
+            new JsonSerializableConverter(),
+            new BasicTypeConverter(),
+        ]));
 
         $this->assertTrue($transformer->canTransform($unflattened));
         $this->assertSame($expected, $transformer->transform($unflattened));
