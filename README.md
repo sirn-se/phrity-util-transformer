@@ -57,6 +57,7 @@ if ($transformer->canTransform($subject, Type::STRING)) {
 
 ## Encoders & Decoders
 
+- **[Flatten Encoder](docs/codecs/FlattenEncoder.md)** - Flattens to shallow array with concatenated keys
 - **[Flatten Decoder](docs/codecs/FlattenDecoder.md)** - Expands array with flattened keys to nested array
 - **[Json Decoder](docs/codecs/JsonDecoder.md)** - Decodes JSON string
 
@@ -88,7 +89,9 @@ if ($transformer->canTransform($subject, Type::STRING)) {
 
 | Version | PHP | |
 | --- | --- | --- |
-| `1.3` | `^8.1` | Transformer: DateTime, Resolver: Chained, String |
+| `1.5` | `^8.1` | Encoder: Flatten |
+| `1.4` | `^8.1` | Converter: HttpMessage |
+| `1.3` | `^8.1` | Converter: DateTime, Resolver: Chained, String |
 | `1.2` | `^8.1` | Additional transformers |
 | `1.1` | `^8.1` | Additional transformers |
 | `1.0` | `^8.1` | Initial version |
